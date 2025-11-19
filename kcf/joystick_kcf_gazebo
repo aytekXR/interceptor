@@ -1,0 +1,34 @@
+QGroundControl
+
+cd ~/Downloads
+./QGroundControl-x86_64.AppImage &
+------------------------------------
+Ardupilot SITL
+
+conda activate drone_detection
+cd ~/ardupilot
+python3 Tools/autotest/sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console --map
+
+joystick etkinleştirme (mav)
+
+module load joystick
+joystick start
+joystick mode rc
+joystick status
+
+mode GUIDED/STABILIZE/ACROclear
+arm throttle //mavlink mesaj kontrol et
+
+------------------------------------
+GAZEBO
+
+cd ~/ardupilot_gazebo
+export GZ_SIM_SYSTEM_PLUGIN_PATH=$HOME/ardupilot_gazebo/build:$GZ_SIM_SYSTEM_PLUGIN_PATH
+export GZ_SIM_RESOURCE_PATH=$HOME/ardupilot_gazebo/models:$HOME/ardupilot_gazebo/worlds:$GZ_SIM_RESOURCE_PATH
+gz sim -v4 -r iris_runway.sdf
+------------------------------------
+
+KCF TRACKER
+
+cd ~/Desktop/kcfTrackerLib/kcf/build
+./kcfTracker
